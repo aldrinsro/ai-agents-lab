@@ -1,0 +1,33 @@
+import torch
+from diffusers import StableDiffusionPipeline,  EulerAncestralDiscreteScheduler
+
+device = "cuda" if torch.cuda.is_available() else ("mps" if torch.backends.mps.is_available() else "cpu")
+
+model_id = "runwayml/stable-diffusion-v1-5"
+pipe = StableDiffusionPipeline.from_pretrained(
+    model_id, torch_dtype=torch.float16 if device=="cuda" else torch.float32
+)
+
+pipe.scheduler = EulerAncestralDiscreteScheduler.from_config(pipe.scheduler.config)
+
+if device == "cuda":
+    pipe = pipe.to(device)
+    pipe.enable_attention_slicing()
+else:
+    pipe.to(device)
+
+prompt = "ultra-detailed portrait of a red fox wearing a tiny scarf, cinematic lighting, 35mm"
+negative_prompt = "blurry, lowres, jpeg artifacts, extra fingers, text, watermark"
+
+
+image=pipe(
+    prompt=prompt,
+    negative_prompt=negative_prompt,
+    num_inference_steps=30,   # 20–35 is a good range
+    guidance_scale=7.5,       # 5–9 usually
+    height=512,
+    width=512,
+    generator=torch.Generator(device=device).manual_seed(42)
+).images[0]
+
+image.save("generated_image.png")

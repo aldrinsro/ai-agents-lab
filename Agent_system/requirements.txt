@@ -1,0 +1,5 @@
+ddgs
+langchain-community
+langchain-openai
+langgraph
+python-dotenv
