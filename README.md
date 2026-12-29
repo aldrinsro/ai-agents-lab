@@ -2,7 +2,6 @@
 
 Collection de projets Python autour des agents IA, de la recherche web, du RAG, de l’analyse de données, de la voix et de la génération d’images.
 
-**Nom suggéré pour le dépôt GitHub : `ai-agents-lab`**
 
 ## Projets
 
